@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>双驱写字机 · A4 运动预览</title>
+  <meta name="description" content="在浏览器中旋转查看 DualDrive Writer，实时拖动笔尖，观察双臂、肘关节和双滑轮抬笔机构。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='none' stroke='%2316665c' stroke-width='5' d='M16 8 5 17 20 31 35 17 24 8'/%3E%3Ccircle fill='%23d45829' cx='20' cy='30' r='5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><path d="M15 8 4 17l16 14 16-14L25 8" stroke="#17574f" stroke-width="3.4" stroke-linejoin="round"/><circle cx="15" cy="8" r="3.6" fill="#17574f"/><circle cx="25" cy="8" r="3.6" fill="#17574f"/><path d="M17 22h6v9l-3 5-3-5z" fill="#de5c2a"/></svg>
+    <div><h1>双驱写字机</h1><small>DUALDRIVE WRITER</small></div>
+  </div>
+  <nav aria-label="视角">
+    <button data-view="iso" aria-pressed="true">整机</button>
+    <button data-view="top">俯视</button>
+    <button data-view="elbow">肘关节</button>
+    <button data-view="head">笔头</button>
+    <button data-view="rope">双滑轮</button>
+    <button data-view="tip">笔尖</button>
+    <button data-view="fork">拆分</button>
+  </nav>
+  <div class="links">
+    <button id="help"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.3 9a2.8 2.8 0 1 1 4.6 2.2Q12 12.3 12 14M12 17v.1"/></svg>说明</button>
+    <a href="https://github.com/ptsfdtz/DualDrive-Writer" target="_blank" rel="noopener" aria-label="查看 GitHub 项目">GitHub <span>↗</span></a>
+  </div>
+</header>
+<main>
+  <div id="stage">
+    <canvas id="world" aria-label="双驱写字机实时三维模型"></canvas>
+    <div id="status"><b id="phase">落笔</b><span id="task">山水</span></div>
+    <button id="extra" hidden></button>
+    <div id="hint">拖动旋转　·　滚轮缩放　·　右键平移</div>
+    <div id="tools">
+      <button id="home" title="还原视角" aria-label="还原视角"><svg viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5"/><circle cx="12" cy="12" r="3"/></svg></button>
+      <button id="plus" title="放大" aria-label="放大"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+      <button id="minus" title="缩小" aria-label="缩小"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+    </div>
+    <div id="loading">正在载入 V8 机构…</div>
+  </div>
+  <aside id="readouts">
+    <div class="between"><h2>纸面轨迹</h2><label><input type="checkbox" id="compare" checked> 目标对照</label></div>
+    <div class="paper"><canvas id="ink" width="891" height="630" aria-label="纸面交互区，点击或拖动可手动定位笔尖"></canvas></div>
+    <div class="between sub"><small>横向 A4　297 × 210 mm</small><button id="manual">自由拖笔 ↗</button></div>
+    <div class="metrics">
+      <div>纸面 X<br><strong id="x">0</strong> mm</div><div>纸面 Y<br><strong id="y">0</strong> mm</div>
+      <div>离纸高度<br><strong id="z">0</strong> mm</div><div>卷轮转角<br><strong id="drum">0</strong> °</div>
+    </div>
+    <dl>
+      <div><dt>左轴 / 右轴</dt><dd id="angles"></dd></div>
+      <div><dt>导轮 A / B</dt><dd id="wheels"></dd></div>
+      <div><dt>收绳量</dt><dd id="length"></dd></div>
+    </dl>
+    <div id="history">
+      <div class="key"><span>离纸高度</span><span>抬落速度</span></div>
+      <canvas id="plot" width="720" height="162" aria-label="高度与抬落速度曲线"></canvas>
+    </div>
+    <small class="version">V8　/　FreeCAD 几何仿真 · 无设备连接</small>
+  </aside>
+  <aside id="forkInfo" hidden>
+    <h2>双定滑轮组件</h2>
+    <p>拖动下方滑杆，查看两片夹板、轮轴与滑轮半片的装配顺序。</p>
+    <dl><div><dt>P05A / P05B</dt><dd>前后夹板 × 2</dd></div><div><dt>P06</dt><dd>滑轮半片 × 4</dd></div><div><dt>683ZZ</dt><dd>微型轴承 × 4</dd></div><div><dt>M3 × 25 半牙</dt><dd>导轮轴 × 2</dd></div><div><dt>M3 × 22</dt><dd>中部横锁 × 1</dd></div></dl>
+    <h3>走绳路径</h3>
+    <p>从笔尾垂直上引，经导轮 A 转向，水平走 19 mm，再由导轮 B 引向舵机卷轮。两根轮轴由两侧夹板支撑。</p>
+    <p>导轮有效半径 6 mm，卷轮有效半径 10 mm。抬笔 4 mm 时，导轮各转 38.2°，卷轮转 22.9°。</p>
+    <button class="primary" id="assembled">查看装机走绳</button>
+  </aside>
+</main>
+<footer>
+  <div id="transport">
+    <button class="primary round" id="play" title="播放 / 暂停（空格）" aria-label="播放"><svg viewBox="0 0 24 24"><path id="playIcon" fill="currentColor" stroke="none" d="M6 4 20 12 6 20Z"/></svg></button>
+    <button id="reset" aria-label="回到开头" title="回到开头"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg></button>
+    <input id="time" type="range" min="0" step="0.01" value="0" aria-label="回放进度">
+    <output id="clock"></output>
+    <select id="rate" aria-label="回放速度"><option value=".25">0.25 ×</option><option value=".5">0.5 ×</option><option value="1" selected>1 ×</option><option value="2">2 ×</option><option value="4">4 ×</option></select>
+    <div class="chapters"><button data-part="0">轮廓</button><button data-part="1">山景</button><button data-part="2">山</button><button data-part="3">水</button><button id="slow">慢看抬笔</button></div>
+  </div>
+  <div id="dragControls" hidden>
+    <button id="pen" class="primary">抬笔</button><label for="lift">离纸高度</label><input type="range" id="lift" step=".1" min="0" max="6" value="0" aria-label="手动离纸高度"><output id="height"></output>
+    <button id="clear">清空笔迹</button><button id="back">返回回放</button>
+  </div>
+  <div id="split" hidden><button id="join">合拢</button><input aria-label="零件分离程度" id="gap" type="range" min="0" max="100" value="68"><output id="pct">68%</output><button id="open">完全拆开</button><button id="return">返回回放</button></div>
+</footer>
+<dialog id="notes"><h2>操作与模型</h2>
+  <p>拖动旋转，滚轮缩放，右键平移。触屏可双指缩放。再次点击当前视角可复位。空格播放或暂停，左右方向键前后移动。</p>
+  <p>在纸面轨迹区按下或拖动，即可手写。落笔时留下笔迹，抬笔时空移。点击「返回回放」恢复山水示例。</p>
+  <p>双滑轮视角可隐藏前夹板。肘关节视角可切换左右肘。拆分视图按轴向拉开零件，省略绳和腕座。</p>
+  <p>机构采用 V8 带肩销装配。主动臂 180 mm，从动臂 260 mm，电机轴距 100 mm。纸面坐标从左上角起算，两轴角度以纸面中心为零。</p>
+  <p>示例轨迹按理想刚体、绳长不变和轮槽无滑动计算。笔迹与绳径为便于观察作了加粗。数值仅用于运动预览，不代表实机精度或笔压。</p>
+  <form method="dialog"><button class="primary">返回预览</button></form>
+</dialog>
+</body></html>

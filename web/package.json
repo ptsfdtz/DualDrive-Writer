@@ -1,0 +1,11 @@
+{
+  "name": "dualdrive-writer-preview",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.js"
+  },
+  "dependencies": {
+    "three": "0.188.0"
+  }
+}
