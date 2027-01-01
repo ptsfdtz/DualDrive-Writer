@@ -1423,9 +1423,11 @@ name = "dualdrive-writer"
 version = "0.1.0"
 dependencies = [
  "gpui",
+ "kurbo",
  "serde",
  "serialport",
  "toml 0.8.23",
+ "ttf-parser 0.25.1",
  "windows-sys 0.61.2",
  "zip",
 ]
