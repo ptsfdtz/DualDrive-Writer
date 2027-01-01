@@ -25,7 +25,7 @@ p+p{margin-top:7px}.explain{margin-top:14px}.explain h2{margin-bottom:7px}.expla
 @media print{body,main,.wrap,#left{display:block;margin:0;padding:0;background:white;border:0;width:210mm;height:296.9mm;overflow:hidden}header,.right,#left .between,.explain,footer{display:none}#paper{width:210mm;height:296.9mm;border:0}}
 </style></head>
 <body><main>
-<header><div><small>DUALDRIVE WRITER　/　A4 · 25 × 32</small><h1>800 字能写清楚吗？</h1><p class="tiny">V6 离线轨迹推演　·　按项目样文与字库笔画中线计算　·　无实机墨迹</p></div><div class="btns"><button id="save">下载九点试字稿</button><button id="print" class="primary">打印当前模拟页</button></div></header>
+<header><div><small>DUALDRIVE WRITER　/　A4 · 25 × 32</small><h1>800 字能写清楚吗？</h1><p class="tiny">V7 离线轨迹推演　·　按项目样文与字库笔画中线计算　·　无实机墨迹</p></div><div class="btns"><button id="save">下载九点试字稿</button><button id="print" class="primary">打印当前模拟页</button></div></header>
 <div class="wrap">
 <div class="box" id="left">
 <div class="between"><b>整页预览　<span class="muted">点击任一字放大</span></b><span class="tiny"><span class="orange badge">橙色　新增接触</span>　<span class="tag">青框　选中字</span></span></div>
@@ -54,7 +54,7 @@ p+p{margin-top:7px}.explain{margin-top:14px}.explain h2{margin-bottom:7px}.expla
 <section class="box"><h2>第一次装机建议</h2><p style="margin-top:6px">在书写工作台用「导入 TXT」打开试字稿，选「原笔顺」和「整页」，预览应为 36 字、315 个书写段。目标是双向回点差 ≤0.15 mm，九点实际离纸均 ≥1 mm。再看短横是否粘连，落笔是否有拖痕。</p><p class="tiny">请保留空格和空行，确认九处各有「量田请雨」四字。离线估时工具会去除空白，不能用它验证这份九点布局。</p></section>
 </div></div>
 <section class="box explain"><h2>如何读这页</h2>
-<p>纸面为竖向 210 × 297 mm，字框 7.2 mm，列距 7.6 mm，行距 8.5 mm。控制器在横向平台中把页面旋转 90°。原样文共 322 种汉字，800 个位置，未计标点和空行。无回差时最窄的相邻字中线间隔约 1.117 mm，上下行约 2.178 mm。字间空间较充足，复杂字内部留白更紧。</p>
+<p>V7 沿用相同臂长与轴距。本页只改变轴端总回差，不模拟新夹座的实际松动。纸面为竖向 210 × 297 mm，字框 7.2 mm，列距 7.6 mm，行距 8.5 mm。控制器在横向平台中把页面旋转 90°。原样文共 322 种汉字，800 个位置，未计标点和空行。无回差时最窄的相邻字中线间隔约 1.117 mm，上下行约 2.178 mm。字间空间较充足，复杂字内部留白更紧。</p>
 <p>原笔顺的「量」在字框横向中点有两道横线相距约 0.574 mm。按 0.40 mm 墨线，留白约 0.174 mm。如果两笔各自向另一笔偏移 0.087 mm，白缝就可能闭合。默认筛查会漏掉这种窄缝。可切换到「原有留白的全部笔画对」查看，也可选「原留白 > 0.10 mm」去掉最细的缝。这里的留白取两条笔画中线的最小距离减去墨宽。</p>
 <p>每轴分别假设对称的机械空程，输出角在指令角 ± 半回差范围内，未换边前保持原位。沿轨迹按不超过 0.06 mm 间隔采样，包含空移。各字减去自身平均平移后统计落笔采样点距离，P95 表示 95% 的这些采样点不超过该误差。显示图形另以 0.006 mm 容差简化。</p>
 <p>连笔方案采用离线规划器的 0.8 mm 字内连接规则，桌面端还会优化顺序和方向。接笔后比较的笔画对集合变了，不能从橙色数量减少推断连笔更清晰。模型不包含导向松动、纸面不平、笔杆弯曲、真实墨宽、洇墨和高速跟随，不能代替装机后的辨认测试。</p>
