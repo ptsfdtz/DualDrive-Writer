@@ -1,2 +1,5 @@
 /desktop/target/
 /desktop/build.log
+
+/models/*.FCBak
+/models/*.FCStd[0-9]*
