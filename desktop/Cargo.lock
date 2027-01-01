@@ -1481,6 +1481,7 @@ dependencies = [
  "kurbo",
  "roxmltree 0.21.3",
  "serde",
+ "serde_json",
  "serialport",
  "svgtypes",
  "toml 0.8.23",
