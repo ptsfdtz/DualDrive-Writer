@@ -1,0 +1,5 @@
+2027-01-01T16:19:49.221 TX=3e 9a 01 00 d9  RX=3e 9a 01 07 e0 1c 5a 09 00 00 00 00 7f
+ID 1 {'temp_C': 28, 'volts': 23.94, 'amps': 0.0, 'state': 0, 'fault': 0}
+2027-01-01T16:19:49.315 TX=3e 9a 02 00 da  RX=3e 9a 02 07 e1 1d 60 09 00 00 00 00 86
+ID 2 {'temp_C': 29, 'volts': 24.0, 'amps': 0.0, 'state': 0, 'fault': 0}
+COM5 closed: True
